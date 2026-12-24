@@ -4,7 +4,7 @@
   <name>unit_converter</name>
   <version>0.1.0</version>
   <description>Convert speed between km/h and m/s over ROS 2 topics.</description>
-  <maintainer email="s25c1060qa@chibatech.ac.jp">s25c1060qa-cmd</maintainer>
+  <maintainer email="s25c1060qa@chibatech.ac.jp">Kota Takeguchi</maintainer>
   <license>BSD-3-Clause</license>
 
   <exec_depend>rclpy</exec_depend>
