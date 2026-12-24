@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: BSD-3-Clause
-# Copyright (c) 2026 Your Name
+# Copyright (c) 2026 Kota Takeguchi
 
 import math
 import rclpy
