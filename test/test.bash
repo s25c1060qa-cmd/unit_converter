@@ -26,7 +26,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# 1. speed_converter (36.0 km/h -> 10.0 m/s)
+# 1. speed_converter
 ros2 run unit_converter speed_converter > /tmp/speed_converter.log 2>&1 &
 PIDS+=("$!")
 ros2 topic pub -r 1 /speed_kmh std_msgs/msg/Float64 "{data: 36.0}" > /tmp/speed_pub.log 2>&1 &
@@ -38,14 +38,19 @@ cat /tmp/speed_converter.log
 cat /tmp/speed_mps.log
 grep -q "10.0" /tmp/speed_mps.log
 
-# 2. angle_converter (180.0 deg -> ~3.14159 rad)
+# 2. angle_converter
 ros2 run unit_converter angle_converter > /tmp/angle_converter.log 2>&1 &
 PIDS+=("$!")
 ros2 topic pub -r 1 /angle_deg std_msgs/msg/Float64 "{data: 180.0}" > /tmp/angle_pub.log 2>&1 &
 PIDS+=("$!")
 
 sleep 2
-timeout 15 ros2 topic echo --once /angle_rad > /tmp/angle_rad.log
-cat /tmp/angle_converter.log
+timeout 15 ros2 topic echo --once /angle_rad > /tmp/angle_rad.log || {
+  echo "--- angle_converter.log ---"
+  cat /tmp/angle_converter.log || true
+  echo "--- angle_pub.log ---"
+  cat /tmp/angle_pub.log || true
+  exit 1
+}
 cat /tmp/angle_rad.log
 grep -q "3.14159" /tmp/angle_rad.log
