@@ -1,4 +1,6 @@
-cat << 'EOF' > ~/ros2_ws/src/unit_converter/.github/workflows/test.yml
+cd ~/ros2_ws/src/unit_converter
+
+cat << 'EOF' > .github/workflows/test.yml
 name: test
 on: push
 jobs:
