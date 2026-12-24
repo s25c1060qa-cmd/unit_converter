@@ -10,7 +10,7 @@
 1. リポジトリのクローン
 ```bash
 $ cd ~/ros2_ws/src/
-$ git clone https://github.com/s25c1060qa-cmd/.git
+$ git clone https://github.com/s25c1060qa-cmd/unit_converter.git
 ```
 2. 実行権限の付与
 ```bash
