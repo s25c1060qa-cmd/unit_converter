@@ -44,8 +44,16 @@ PIDS+=("$!")
 ros2 topic pub -r 1 /angle_deg std_msgs/msg/Float64 "{data: 180.0}" > /tmp/angle_pub.log 2>&1 &
 PIDS+=("$!")
 
-sleep 2
+for _ in $(seq 1 15); do
+  if ros2 topic list 2>/dev/null | grep -q "/angle_rad"; then
+    break
+  fi
+  sleep 1
+done
+
 timeout 15 ros2 topic echo --once /angle_rad > /tmp/angle_rad.log || {
+  echo "--- topics ---"
+  ros2 topic list || true
   echo "--- angle_converter.log ---"
   cat /tmp/angle_converter.log || true
   echo "--- angle_pub.log ---"
