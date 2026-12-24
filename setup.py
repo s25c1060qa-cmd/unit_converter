@@ -20,6 +20,7 @@ setup(
     entry_points={
         'console_scripts': [
             'speed_converter = unit_converter.speed_converter:main',
+            'angle_converter = unit_converter.angle_converter:main',
         ],
     },
 )
