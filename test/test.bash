@@ -19,11 +19,13 @@ set -u
 
 ros2 run unit_converter speed_converter > /tmp/unit_converter.log 2>&1 &
 NODE_PID=$!
-trap 'kill $NODE_PID 2>/dev/null || true; wait $NODE_PID 2>/dev/null || true' EXIT
 
-sleep 2
-ros2 topic pub --once /speed_kmh std_msgs/msg/Float64 "{data: 36.0}"
-timeout 5 ros2 topic echo --once /speed_mps > /tmp/speed_mps.log
+ros2 topic pub -r 1 /speed_kmh std_msgs/msg/Float64 "{data: 36.0}" > /tmp/pub.log 2>&1 &
+PUB_PID=$!
+
+trap 'kill $PUB_PID $NODE_PID 2>/dev/null || true; wait $PUB_PID $NODE_PID 2>/dev/null || true' EXIT
+
+timeout 15 ros2 topic echo --once /speed_mps > /tmp/speed_mps.log
 
 cat /tmp/unit_converter.log
 cat /tmp/speed_mps.log
