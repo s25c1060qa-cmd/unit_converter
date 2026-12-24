@@ -1,5 +1,7 @@
 # unit_converter
 
+![test](https://github.com/s25c1060qa-cmd/unit_converter/actions/workflows/test.yml/badge.svg)
+
 入力された単位と数値を変換してトピックへ配信する ROS 2 パッケージです。
 
 ## 動作環境
@@ -33,7 +35,7 @@ $ chmod +x ~/ros2_ws/src/unit_converter/test/test.bash
 #### ターミナル１つ目で実行
 ```bash
 $ cd ~/ros2_ws
-$colcon build --packages-select unit_converter$ source install/setup.bash
+$ colcon build --packages-select unit_converter$ source install/setup.bash
 $ ros2 run unit_converter speed_converter
 ```
 
